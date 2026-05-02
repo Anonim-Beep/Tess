@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sayang Gua Gak?</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: sans-serif;
+      background: #fff5f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #f4c0d1;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 420px;
+      justify-content: center;
+      width: 340px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+    .btn-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      height: 80px;
+      align-items: center;
+      width: 100%;
+    }
+    button {
+      padding: 10px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.97); }
+    #btn-yes {
+      background: #f4c0d1;
+      color: #72243e;
+    }
+    #btn-yes:hover { background: #ed93b1; }
+    #btn-no {
+      background: #f0f0f0;
+      color: #666;
+      position: absolute;
+    }
+    #result {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #result p {
+      font-size: 18px;
+      font-weight: 600;
+      color: #72243e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div id="qbox">
+    <h2>Lo sayang gua gak?</h2>
+    <div class="btn-wrap" id="wrap">
+      <button id="btn-yes" onclick="showResult()">Yes</button>
+      <button id="btn-no">No</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <svg viewBox="0 0 260 300" width="200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Kertas buket -->
+      <polygon points="90,220 170,220 155,295 105,295" fill="#d6b89a"/>
+      <polygon points="105,218 155,218 148,260 112,260" fill="#e8cdb5"/>
+      <!-- Pita -->
+      <ellipse cx="130" cy="263" rx="22" ry="7" fill="#f4c0d1"/>
+      <path d="M108,263 Q90,255 95,248 Q100,241 112,252" fill="#f4c0d1"/>
+      <path d="M152,263 Q170,255 165,248 Q160,241 148,252" fill="#f4c0d1"/>
+      <ellipse cx="130" cy="263" rx="9" ry="6" fill="#ed93b1"/>
+      <!-- Daun -->
+      <ellipse cx="80" cy="195" rx="18" ry="9" fill="#5daa70" transform="rotate(-30 80 195)"/>
+      <ellipse cx="180" cy="193" rx="18" ry="9" fill="#5daa70" transform="rotate(30 180 193)"/>
+      <ellipse cx="65" cy="175" rx="14" ry="7" fill="#3f8f55" transform="rotate(-45 65 175)"/>
+      <ellipse cx="195" cy="172" rx="14" ry="7" fill="#3f8f55" transform="rotate(45 195 172)"/>
+      <!-- Bunga putih kanan -->
+      <g transform="translate(175,145)">
+        <circle cx="0" cy="-14" r="9" fill="#f5f0ec"/>
+        <circle cx="13" cy="-6" r="9" fill="#f5f0ec"/>
+        <circle cx="8" cy="10" r="9" fill="#f5f0ec"/>
+        <circle cx="-8" cy="10" r="9" fill="#f5f0ec"/>
+        <circle cx="-13" cy="-6" r="9" fill="#f5f0ec"/>
+        <circle cx="0" cy="0" r="8" fill="#ede3d8"/>
+      </g>
+      <!-- Bunga putih kiri -->
+      <g transform="translate(82,148)">
+        <circle cx="0" cy="-12" r="8" fill="#f5f0ec"/>
+        <circle cx="11" cy="-5" r="8" fill="#f5f0ec"/>
+        <circle cx="7" cy="9" r="8" fill="#f5f0ec"/>
+        <circle cx="-7" cy="9" r="8" fill="#f5f0ec"/>
+        <circle cx="-11" cy="-5" r="8" fill="#f5f0ec"/>
+        <circle cx="0" cy="0" r="7" fill="#ede3d8"/>
+      </g>
+      <!-- Dahlia kanan -->
+      <g transform="translate(168,112)">
+        <circle cx="0" cy="-20" r="10" fill="#f7afc8"/>
+        <circle cx="19" cy="-6" r="10" fill="#f7afc8"/>
+        <circle cx="12" cy="16" r="10" fill="#f7afc8"/>
+        <circle cx="-12" cy="16" r="10" fill="#f7afc8"/>
+        <circle cx="-19" cy="-6" r="10" fill="#f7afc8"/>
+        <circle cx="0" cy="-12" r="8" fill="#f4c0d1"/>
+        <circle cx="11" cy="3" r="8" fill="#f4c0d1"/>
+        <circle cx="7" cy="14" r="8" fill="#f4c0d1"/>
+        <circle cx="-7" cy="14" r="8" fill="#f4c0d1"/>
+        <circle cx="-11" cy="3" r="8" fill="#f4c0d1"/>
+        <circle cx="0" cy="0" r="10" fill="#ed93b1"/>
+        <circle cx="0" cy="0" r="5" fill="#f7afc8"/>
+      </g>
+      <!-- Dahlia kiri -->
+      <g transform="translate(88,115)">
+        <circle cx="0" cy="-19" r="10" fill="#f7afc8"/>
+        <circle cx="18" cy="-6" r="10" fill="#f7afc8"/>
+        <circle cx="11" cy="15" r="10" fill="#f7afc8"/>
+        <circle cx="-11" cy="15" r="10" fill="#f7afc8"/>
+        <circle cx="-18" cy="-6" r="10" fill="#f7afc8"/>
+        <circle cx="0" cy="-11" r="8" fill="#f4c0d1"/>
+        <circle cx="10" cy="3" r="8" fill="#f4c0d1"/>
+        <circle cx="7" cy="13" r="8" fill="#f4c0d1"/>
+        <circle cx="-7" cy="13" r="8" fill="#f4c0d1"/>
+        <circle cx="-10" cy="3" r="8" fill="#f4c0d1"/>
+        <circle cx="0" cy="0" r="10" fill="#ed93b1"/>
+        <circle cx="0" cy="0" r="5" fill="#f7afc8"/>
+      </g>
+      <!-- Mawar tengah -->
+      <g transform="translate(130,100)">
+        <circle cx="0" cy="-26" r="13" fill="#fde8ef"/>
+        <circle cx="25" cy="-8" r="13" fill="#fde8ef"/>
+        <circle cx="15" cy="21" r="13" fill="#fde8ef"/>
+        <circle cx="-15" cy="21" r="13" fill="#fde8ef"/>
+        <circle cx="-25" cy="-8" r="13" fill="#fde8ef"/>
+        <circle cx="0" cy="-15" r="11" fill="#f9d0de"/>
+        <circle cx="14" cy="5" r="11" fill="#f9d0de"/>
+        <circle cx="9" cy="19" r="11" fill="#f9d0de"/>
+        <circle cx="-9" cy="19" r="11" fill="#f9d0de"/>
+        <circle cx="-14" cy="5" r="11" fill="#f9d0de"/>
+        <circle cx="0" cy="0" r="15" fill="#f4a8c0"/>
+        <circle cx="0" cy="-5" r="9" fill="#ed93b1"/>
+        <circle cx="0" cy="-2" r="5" fill="#f9d0de"/>
+      </g>
+      <!-- Bunga kecil atas kanan -->
+      <g transform="translate(155,72)">
+        <circle cx="0" cy="-10" r="7" fill="#fde8ef"/>
+        <circle cx="9" cy="3" r="7" fill="#fde8ef"/>
+        <circle cx="6" cy="12" r="7" fill="#fde8ef"/>
+        <circle cx="-6" cy="12" r="7" fill="#fde8ef"/>
+        <circle cx="-9" cy="3" r="7" fill="#fde8ef"/>
+        <circle cx="0" cy="0" r="7" fill="#f4c0d1"/>
+        <circle cx="0" cy="0" r="3" fill="#fde8ef"/>
+      </g>
+      <!-- Bunga kecil atas kiri -->
+      <g transform="translate(105,75)">
+        <circle cx="0" cy="-10" r="7" fill="#fde8ef"/>
+        <circle cx="9" cy="3" r="7" fill="#fde8ef"/>
+        <circle cx="6" cy="12" r="7" fill="#fde8ef"/>
+        <circle cx="-6" cy="12" r="7" fill="#fde8ef"/>
+        <circle cx="-9" cy="3" r="7" fill="#fde8ef"/>
+        <circle cx="0" cy="0" r="7" fill="#f4c0d1"/>
+        <circle cx="0" cy="0" r="3" fill="#fde8ef"/>
+      </g>
+    </svg>
+    <p>Hehe gua juga sayang banget sama lo</p>
+  </div>
+</div>
+
+<script>
+  const btnNo = document.getElementById('btn-no');
+  const wrap  = document.getElementById('wrap');
+
+  function dodge() {
+    const wrapW = wrap.offsetWidth;
+    const wrapH = wrap.offsetHeight;
+    const btnW  = btnNo.offsetWidth;
+    const btnH  = btnNo.offsetHeight;
+    btnNo.style.left = (Math.random() * Math.max(0, wrapW - btnW)) + 'px';
+    btnNo.style.top  = (Math.random() * Math.max(0, wrapH - btnH)) + 'px';
+  }
+
+  btnNo.addEventListener('mouseover', dodge);
+  btnNo.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    dodge();
+  });
+
+  function showResult() {
+    document.getElementById('qbox').style.display = 'none';
+    document.getElementById('result').style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
